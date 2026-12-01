@@ -6,12 +6,12 @@
 <text x="12" y="45" font-size="10.5" fill="#59636e">Source bytes · includes tests</text>
 <defs><clipPath id="bar"><rect x="12" y="60" width="336" height="10" rx="5"/></clipPath></defs>
 <g clip-path="url(#bar)">
-<rect x="12.0000" y="60" width="268.4335" height="10" fill="#555555"/>
-<rect x="280.4335" y="60" width="51.5080" height="10" fill="#3572A5"/>
-<rect x="331.9415" y="60" width="6.9254" height="10" fill="#f34b7d"/>
-<rect x="338.8669" y="60" width="3.8134" height="10" fill="#89e051"/>
-<rect x="342.6803" y="60" width="3.5645" height="10" fill="#f1e05a"/>
-<rect x="346.2447" y="60" width="1.7553" height="10" fill="#8b949e"/>
+<rect x="12.0000" y="60" width="268.4404" height="10" fill="#555555"/>
+<rect x="280.4404" y="60" width="51.5027" height="10" fill="#3572A5"/>
+<rect x="331.9431" y="60" width="6.9247" height="10" fill="#f34b7d"/>
+<rect x="338.8678" y="60" width="3.8130" height="10" fill="#89e051"/>
+<rect x="342.6808" y="60" width="3.5641" height="10" fill="#f1e05a"/>
+<rect x="346.2449" y="60" width="1.7551" height="10" fill="#8b949e"/>
 </g>
 <circle cx="19" cy="98" r="5" fill="#555555"/>
 <text x="32" y="102" font-size="13" fill="#59636e">C</text>
