@@ -17,6 +17,8 @@
   &nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="48" height="48" />
   &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="C#" title="C#" width="48" height="48" />
+  &nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/swift/swift-original.svg" alt="Swift" title="Swift" width="48" height="48" />
 
 </p>
@@ -24,15 +26,16 @@
 ## 🌱 Open Source
 
 **AstrBot**  
-Contributing to the AI assistant framework and its ecosystem. · [Contributions](https://github.com/AstrBotDevs/AstrBot/pulls?q=is%3Apr+author%3ABlueteemo)
+Contributing to the AI assistant framework and its ecosystem. · [Repository ↗](https://github.com/AstrBotDevs/AstrBot)
 
 **NgpCraft Emulator**  
-Contributing to the Neo Geo Pocket / Color emulator through Chinese localization, netplay improvements, hardware-accuracy fixes, and macOS integration. · [Contributions](https://github.com/Tixul/Ngpcraft_emulator/pulls?q=is%3Apr+author%3ABlueteemo)
+Contributing to the Neo Geo Pocket / Color emulator through Chinese localization, netplay improvements, hardware-accuracy fixes, and macOS integration. · [Repository ↗](https://github.com/Tixul/Ngpcraft_emulator)
 
 ## 🎮 Ports & Research
 
-**CPyMO for NDS**  
-Bringing CPyMO to Nintendo DS with enhanced dual-screen gameplay, video playback, and Windows/macOS game converters—tested on real hardware. · [Download & guide](https://github.com/Blueteemo/CPyMO)
+**CPyMO Ports**  
+Open-source ports of the CPyMO visual novel engine for Windows, macOS, Nintendo DS, Symbian S60v3, and the original RG35XX (GarlicOS).  
+[Windows / macOS / S60v3 / RG35XX](https://github.com/Blueteemo/CPyMO-Ports) · [Nintendo DS](https://github.com/Blueteemo/CPyMO)
 
 **NGP / NGPC Research & Localization**  
 Sharing research methods, localization tools, and reproducible case studies from *Memories Off Pure* and *INFINITY cure.* · [Explore](https://github.com/Blueteemo/ngp-localization)
