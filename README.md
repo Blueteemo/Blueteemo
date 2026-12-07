@@ -104,8 +104,8 @@ Sometimes that means a game port, sometimes a Chinese patch—and sometimes reco
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graphkayan.vercel.app/graph?username=Blueteemo&theme=github-compact&bg_color=0d1117&color=9198a1&line=b7a8df&point=b7a8df&area=true&area_color=b7a8df&hide_border=true" />
-    <img src="https://github-readme-activity-graphkayan.vercel.app/graph?username=Blueteemo&theme=github-compact&bg_color=ffffff&color=59636e&line=625095&point=625095&area=true&area_color=625095&hide_border=true" alt="GitHub contribution activity graph" width="840" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Blueteemo&theme=github-compact&bg_color=0d1117&color=9198a1&line=b7a8df&point=b7a8df&area=true&area_color=b7a8df&hide_border=true" />
+    <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Blueteemo&theme=github-compact&bg_color=ffffff&color=59636e&line=625095&point=625095&area=true&area_color=625095&hide_border=true" alt="GitHub contribution activity graph" width="840" />
   </picture>
 </p>
 
