@@ -72,6 +72,8 @@ Sometimes that means a game port, sometimes a Chinese patch—and sometimes reco
 <summary>Recent posts</summary>
 
 <!-- BLOG-POST-LIST:START -->
+- [Mac 明明在线，Dot 却连不上](https://blog.207723.xyz/archives/chatgpt-dot-mac-offline) 
+
 - [自动化与具身智能：当骨架长出大脑](https://blog.207723.xyz/archives/automation-and-embodied-ai) 
 
 - [经典Flash小游戏——战争进化史2](https://blog.207723.xyz/archives/flash-age-of-war-2) 
@@ -79,8 +81,6 @@ Sometimes that means a game port, sometimes a Chinese patch—and sometimes reco
 - [经典Flash小游戏——植物大战僵尸](https://blog.207723.xyz/archives/flash-plants-vs-zombies) 
 
 - [同一位画师，不同年代的画风](https://blog.207723.xyz/archives/habo-binji-art-over-time) 
-
-- [那些至今不过时的画风：聊聊视觉小说与动画](https://blog.207723.xyz/archives/timeless-visual-novel-art) 
 <!-- BLOG-POST-LIST:END -->
 
 </details>
