@@ -43,13 +43,13 @@ Sharing research methods, localization tools, and reproducible case studies from
 **WAP Probe**  
 Exploring early mobile web protocols through read-only WML/WMLC tools, CLI and MCP interfaces, and controlled WSP/WDP experiments. · [Repository](https://github.com/Blueteemo/wap-probe)
 
-## 🎵 Rhythm Games
+## 🎨 Creative Tools & Design
 
-**maimai Knowledge Skill**  
-Song and chart lookup tools for AI agents. · [Repository](https://github.com/Blueteemo/maimai-knowledge-skill)
+**DSH Audio Rail for macOS**  
+A macOS plugin for DeepSeek Harness that makes conversation anchors react to system audio. · [Repository](https://github.com/Blueteemo/dsh-audio-rail-macos)
 
-**Arcaea Knowledge Skill**  
-Mechanics and story retrieval for AI agents. · [Repository](https://github.com/Blueteemo/arcaea-knowledge-skill)
+**Quote/0 Design Gallery**  
+Interface designs and pixel art for a 296 × 152 monochrome e-ink display, with editable sources. · [Explore](https://github.com/Blueteemo/quote0-design-gallery)
 
 ## 🎧 Beyond the Code
 
@@ -89,13 +89,13 @@ Sometimes that means a game port, sometimes a Chinese patch—and sometimes reco
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://stats.programcx.cn/api?username=Blueteemo&show_icons=true&hide_border=true&hide_title=true&v=20261025&bg_color=00000000&text_color=9198a1&icon_color=b7a8df&title_color=b7a8df" />
-    <img src="https://stats.programcx.cn/api?username=Blueteemo&show_icons=true&hide_border=true&hide_title=true&v=20261025&bg_color=00000000&text_color=59636e&icon_color=625095&title_color=625095" alt="GitHub contribution statistics" width="375" align="middle" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=Blueteemo&show_icons=true&hide_border=true&hide_title=true&v=20261025&bg_color=00000000&text_color=9198a1&icon_color=b7a8df&title_color=b7a8df" />
+    <img src="https://github-stats-extended.vercel.app/api?username=Blueteemo&show_icons=true&hide_border=true&hide_title=true&v=20261025&bg_color=00000000&text_color=59636e&icon_color=625095&title_color=625095" alt="GitHub contribution statistics" width="375" align="middle" />
   </picture>
 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/languages-dark.svg" />
-    <img src=".github/assets/languages-light.svg" alt="Curated source-language distribution from public original projects and CPyMO NDS (not a measure of authorship)" width="325" align="middle" />
+    <img src=".github/assets/languages-light.svg" alt="GitHub Linguist language distribution across public non-fork repositories (not a measure of authorship)" width="325" align="middle" />
   </picture>
 </p>
 
@@ -117,10 +117,10 @@ Sometimes that means a game port, sometimes a Chinese patch—and sometimes reco
 <p align="center">
   <a href="https://github.com/ryo-ma/github-profile-trophy">
     <picture>
-      <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset=".github/assets/trophy-mobile-dark.svg" />
-      <source media="(max-width: 600px)" srcset=".github/assets/trophy-mobile-light.svg" />
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/trophy.svg" />
-      <img src=".github/assets/trophy-light.svg" alt="GitHub profile trophies" width="770" />
+      <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/Blueteemo/Blueteemo/main/.github/assets/trophy-mobile-dark.svg" />
+      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Blueteemo/Blueteemo/main/.github/assets/trophy-mobile-light.svg" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Blueteemo/Blueteemo/main/.github/assets/trophy.svg" />
+      <img src="https://raw.githubusercontent.com/Blueteemo/Blueteemo/main/.github/assets/trophy-light.svg" alt="GitHub profile trophies" width="770" />
     </picture>
   </a>
 </p>

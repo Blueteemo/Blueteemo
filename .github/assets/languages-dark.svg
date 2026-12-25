@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="206" viewBox="0 0 360 206" role="img" aria-labelledby="title desc">
-<title id="title">Languages — Selected Projects</title>
-<desc id="desc">Curated public originals plus CPyMO NDS source bytes, including tests, excluding known third-party, generated and upstream patch files. Not GitHub Linguist or authorship. C 78.82%, Python 16.10%, C++ 2.03%, JavaScript 1.30%, Shell 1.16%, Assembly 0.30%, Swift 0.29%.</desc>
+<title id="title">Most Used Languages</title>
+<desc id="desc">GitHub Linguist language bytes for public active non-fork repositories. Not a measure of authorship. C 72.04%, Python 14.08%, C++ 10.43%, JavaScript 1.44%, Shell 1.22%, Assembly 0.33%, Swift 0.32%, Makefile 0.05%, Rich Text Format 0.05%, CMake 0.03%, Lua 0.00%, Perl 0.00%.</desc>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}</style>
-<text x="12" y="26" font-size="16" font-weight="600" fill="#b7a8df">Languages · Selected Projects</text>
-<text x="12" y="45" font-size="10.5" fill="#9198a1">Source bytes · includes tests</text>
+<text x="12" y="26" font-size="16" font-weight="600" fill="#b7a8df">Most Used Languages</text>
+<text x="12" y="45" font-size="10.5" fill="#9198a1">Public non-fork repositories</text>
 <defs><clipPath id="bar"><rect x="12" y="60" width="336" height="10" rx="5"/></clipPath></defs>
 <g clip-path="url(#bar)">
-<rect x="12.0000" y="60" width="264.8289" height="10" fill="#8b949e"/>
-<rect x="276.8289" y="60" width="54.0941" height="10" fill="#3572A5"/>
-<rect x="330.9230" y="60" width="6.8310" height="10" fill="#f34b7d"/>
-<rect x="337.7540" y="60" width="4.3638" height="10" fill="#f1e05a"/>
-<rect x="342.1178" y="60" width="3.9066" height="10" fill="#89e051"/>
-<rect x="346.0244" y="60" width="1.9756" height="10" fill="#8b949e"/>
+<rect x="12.0000" y="60" width="242.0602" height="10" fill="#8b949e"/>
+<rect x="254.0602" y="60" width="47.3066" height="10" fill="#3572A5"/>
+<rect x="301.3668" y="60" width="35.0599" height="10" fill="#f34b7d"/>
+<rect x="336.4267" y="60" width="4.8518" height="10" fill="#f1e05a"/>
+<rect x="341.2785" y="60" width="4.0828" height="10" fill="#89e051"/>
+<rect x="345.3613" y="60" width="2.6387" height="10" fill="#8b949e"/>
 </g>
 <circle cx="19" cy="98" r="5" fill="#8b949e"/>
 <text x="32" y="102" font-size="13" fill="#9198a1">C</text>
-<text x="166" y="102" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">78.82%</text>
+<text x="166" y="102" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">72.04%</text>
 <circle cx="201" cy="98" r="5" fill="#3572A5"/>
 <text x="214" y="102" font-size="13" fill="#9198a1">Python</text>
-<text x="348" y="102" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">16.10%</text>
+<text x="348" y="102" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">14.08%</text>
 <circle cx="19" cy="126" r="5" fill="#f34b7d"/>
 <text x="32" y="130" font-size="13" fill="#9198a1">C++</text>
-<text x="166" y="130" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">2.03%</text>
+<text x="166" y="130" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">10.43%</text>
 <circle cx="201" cy="126" r="5" fill="#f1e05a"/>
 <text x="214" y="130" font-size="13" fill="#9198a1">JavaScript</text>
-<text x="348" y="130" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">1.30%</text>
+<text x="348" y="130" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">1.44%</text>
 <circle cx="19" cy="154" r="5" fill="#89e051"/>
 <text x="32" y="158" font-size="13" fill="#9198a1">Shell</text>
-<text x="166" y="158" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">1.16%</text>
+<text x="166" y="158" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">1.22%</text>
 <circle cx="201" cy="154" r="5" fill="#8b949e"/>
 <text x="214" y="158" font-size="13" fill="#9198a1">Other</text>
-<text x="348" y="158" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">0.59%</text>
-<text x="12" y="190" font-size="10.5" fill="#9198a1">Excludes third-party &amp; generated code</text>
+<text x="348" y="158" font-size="13" font-weight="600" text-anchor="end" fill="#9198a1">0.79%</text>
+<text x="12" y="190" font-size="10.5" fill="#9198a1">Language bytes from GitHub Linguist</text>
 </svg>

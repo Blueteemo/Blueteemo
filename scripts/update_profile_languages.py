@@ -1,44 +1,27 @@
 #!/usr/bin/env python3
-"""Curated source-byte language cards, not GitHub Linguist or authorship.
+"""GitHub Linguist byte totals across public, active, non-fork repositories.
 
-Auto-discovers public non-fork projects; adds only the CPyMO NDS port from a
-published tag. Includes tests but excludes known third-party/generated code.
+Uses the GitHub repository languages API; this is not personal authorship.
 """
 import json
 import math
 import os
-import re
-import urllib.error
+import html
 import urllib.request
 from pathlib import Path
 from urllib.parse import quote
 
 OWNER = "Blueteemo"
-NDS_REF = "nds-v1.2.0"
 OUT = Path(".github/assets")
-EXTENSIONS = {
-    ".py": "Python", ".c": "C", ".h": "C",
-    ".cpp": "C++", ".cc": "C++", ".cxx": "C++", ".hpp": "C++",
-    ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript",
-    ".cjs": "JavaScript", ".ts": "TypeScript", ".tsx": "TypeScript",
-    ".swift": "Swift", ".asm": "Assembly", ".s": "Assembly",
-    ".rs": "Rust", ".go": "Go", ".java": "Java",
-    ".kt": "Kotlin", ".kts": "Kotlin", ".sh": "Shell",
-}
 COLORS = {
     "Python": "#3572A5", "C": "#555555", "C++": "#f34b7d",
     "JavaScript": "#f1e05a", "TypeScript": "#3178c6",
     "Swift": "#f05138", "Assembly": "#6e4c13",
     "Rust": "#dea584", "Go": "#00add8", "Java": "#b07219",
     "Kotlin": "#a97bff", "Shell": "#89e051", "Other": "#8b949e",
+    "HTML": "#e34c26", "CSS": "#663399", "Lua": "#000080",
+    "Objective-C": "#438eff", "Ruby": "#701516", "C#": "#178600",
 }
-IGNORED_DIRS = {
-    "vendor", "vendors", "third_party", "third-party", "node_modules",
-    "dist", "build", "target", "__pycache__", ".venv", "venv",
-    "site-packages", "generated", "external",
-}
-IGNORED_FILES = {"font.h", "ui-fallback-font.h", "app-icon.h"}
-NDS_PREFIXES = ("cpymo-backends/nds/", "cpymo-tool/nds-converter/")
 
 
 def api(path):
@@ -67,55 +50,26 @@ def public_original_repositories():
             if any(repo.get(key) for key in ("private", "fork", "archived", "disabled")):
                 continue
             if repo.get("default_branch"):
-                projects.append((repo["name"], repo["default_branch"]))
+                projects.append(repo["name"])
         if len(batch) < 100:
             break
     else:
         raise RuntimeError("Repository listing exceeds 1,000 results")
     if not projects:
         raise RuntimeError("No public original repositories discovered")
-    return sorted(set(projects), key=lambda item: item[0].lower())
+    return sorted(set(projects), key=str.lower)
 
 
-def eligible(repo, path, nds=False):
-    name = path.lower()
-    parts = name.split("/")
-    if nds and not name.startswith(NDS_PREFIXES):
-        return False
-    if repo == "marktext-cn-patch" and name.startswith("patched/"):
-        return False
-    if any(part in IGNORED_DIRS for part in parts[:-1]):
-        return False
-    if nds and "decoder" in parts:
-        return False
-    if parts[-1] in IGNORED_FILES or re.search(r"(?:^|/)(?:font|glyph)[-_].*\.h$", name):
-        return False
-    return Path(name).suffix in EXTENSIONS
-
-
-def measure(repo, ref, nds=False):
-    path = f"repos/{quote(OWNER, safe='')}/{quote(repo, safe='')}/git/trees/{quote(ref, safe='')}?recursive=1"
-    try:
-        data = api(path)
-    except urllib.error.HTTPError as exc:
-        if exc.code == 409:
-            print(f"::notice::Skipping empty repository: {repo}@{ref}")
-            return {}
-        if exc.code == 404:
-            raise RuntimeError(
-                f"Language source not found: {OWNER}/{repo}@{ref} (HTTP 404)"
-            ) from exc
-        raise
-    if data.get("truncated"):
-        raise RuntimeError(f"Truncated Git tree: {repo}@{ref}")
-    totals = {}
-    for item in data["tree"]:
-        path = item["path"]
-        if item["type"] != "blob" or not eligible(repo, path, nds):
-            continue
-        language = EXTENSIONS[Path(path.lower()).suffix]
-        totals[language] = totals.get(language, 0) + item["size"]
-    return totals
+def measure(repo):
+    path = f"repos/{quote(OWNER, safe='')}/{quote(repo, safe='')}/languages"
+    data = api(path)
+    if not isinstance(data, dict) or any(
+        not isinstance(lang, str) or not isinstance(size, int)
+        or isinstance(size, bool) or size < 0
+        for lang, size in data.items()
+    ):
+        raise RuntimeError(f"Unexpected GitHub language response: {repo}")
+    return {lang: size for lang, size in data.items() if size > 0}
 
 
 def svg(totals, dark):
@@ -128,14 +82,14 @@ def svg(totals, dark):
     height = footer_y + 16
     fg = "#9198a1" if dark else "#59636e"
     accent = "#b7a8df" if dark else "#625095"
-    description = ", ".join(f"{lang} {100 * size / total:.2f}%" for lang, size in ordered)
+    description = html.escape(", ".join(f"{lang} {100 * size / total:.2f}%" for lang, size in ordered))
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="360" height="{height}" viewBox="0 0 360 {height}" role="img" aria-labelledby="title desc">',
-        '<title id="title">Languages — Selected Projects</title>',
-        f'<desc id="desc">Curated public originals plus CPyMO NDS source bytes, including tests, excluding known third-party, generated and upstream patch files. Not GitHub Linguist or authorship. {description}.</desc>',
+        '<title id="title">Most Used Languages</title>',
+        f'<desc id="desc">GitHub Linguist language bytes for public active non-fork repositories. Not a measure of authorship. {description}.</desc>',
         '<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}</style>',
-        f'<text x="12" y="26" font-size="16" font-weight="600" fill="{accent}">Languages · Selected Projects</text>',
-        f'<text x="12" y="45" font-size="10.5" fill="{fg}">Source bytes · includes tests</text>',
+        f'<text x="12" y="26" font-size="16" font-weight="600" fill="{accent}">Most Used Languages</text>',
+        f'<text x="12" y="45" font-size="10.5" fill="{fg}">Public non-fork repositories</text>',
         '<defs><clipPath id="bar"><rect x="12" y="60" width="336" height="10" rx="5"/></clipPath></defs>',
         '<g clip-path="url(#bar)">',
     ]
@@ -155,31 +109,33 @@ def svg(totals, dark):
         cy = 98 + row * 28
         parts.extend((
             f'<circle cx="{cx}" cy="{cy}" r="5" fill="{color(lang)}"/>',
-            f'<text x="{tx}" y="{cy + 4}" font-size="13" fill="{fg}">{lang}</text>',
+            f'<text x="{tx}" y="{cy + 4}" font-size="13" fill="{fg}">{html.escape(lang)}</text>',
             f'<text x="{px}" y="{cy + 4}" font-size="13" font-weight="600" text-anchor="end" fill="{fg}">{100 * size / total:.2f}%</text>',
         ))
-    parts.append(f'<text x="12" y="{footer_y}" font-size="10.5" fill="{fg}">Excludes third-party &amp; generated code</text>')
+    parts.append(f'<text x="12" y="{footer_y}" font-size="10.5" fill="{fg}">Language bytes from GitHub Linguist</text>')
     parts.append('</svg>')
     return "\n".join(parts) + "\n"
 
 
 def main():
     projects = public_original_repositories()
-    projects.append(("CPyMO", NDS_REF))
     totals = {}
-    print(f"Selected {len(projects) - 1} public original repositories + CPyMO NDS")
-    for repo, ref in projects:
-        counts = measure(repo, ref, nds=(repo == "CPyMO"))
-        print(f"{repo}@{ref}: {counts}")
+    print(f"Selected {len(projects)} public non-fork repositories")
+    for repo in projects:
+        counts = measure(repo)
+        print(f"{repo}: {counts}")
         for lang, size in counts.items():
             totals[lang] = totals.get(lang, 0) + size
     totals = {lang: size for lang, size in totals.items() if size > 0}
     if not totals:
         raise RuntimeError("No eligible source files found")
+    # Obtain and render the whole dataset before replacing either committed card.
+    # Any API failure leaves the existing pair untouched.
+    cards = {("languages-dark.svg" if dark else "languages-light.svg"): svg(totals, dark)
+             for dark in (False, True)}
     OUT.mkdir(parents=True, exist_ok=True)
-    for dark in (False, True):
-        path = OUT / ("languages-dark.svg" if dark else "languages-light.svg")
-        path.write_text(svg(totals, dark), encoding="utf-8")
+    for name, card in cards.items():
+        (OUT / name).write_text(card, encoding="utf-8")
     print("Totals:", totals)
 
 
