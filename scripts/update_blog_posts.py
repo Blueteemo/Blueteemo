@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the README's latest-post section from the blog RSS feed.
+"""Refresh the README's latest-post section from the mirror RSS feed.
 
 Uses the Python standard library so that this workflow does not depend on
 legacy Node.js RSS parsing packages. Does not commit; the workflow commits once.
@@ -12,7 +12,8 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
-FEED_URL = "https://blog.207723.xyz/rss.xml"
+MIRROR = "https://yuka.207723.xyz"
+FEED_URL = f"{MIRROR}/rss.xml"
 README = Path("README.md")
 START = "<!-- BLOG-POST-LIST:START -->"
 END = "<!-- BLOG-POST-LIST:END -->"
@@ -38,10 +39,15 @@ def latest_posts():
         published = (item.findtext("pubDate") or "").strip()
         if not title or not link or not published:
             raise ValueError("RSS item is missing a title, link or pubDate")
-        link = link.replace("http://localhost:8090", "https://blog.207723.xyz")
+        # Only publish article links from the reader mirror.
         parsed = urlsplit(link)
-        if parsed.scheme not in ("http", "https") or not parsed.netloc:
-            raise ValueError(f"Invalid blog post URL: {link}")
+        if (parsed.scheme, parsed.netloc) != ("https", urlsplit(MIRROR).netloc):
+            continue
+        if not parsed.path.startswith("/posts/"):
+            continue
+        # Exclude the game series without hiding posts about tools like Flashpoint.
+        if "".join(title.split()).casefold().startswith(("经典flash小游戏", "flash小游戏")):
+            continue
         date = parsedate_to_datetime(published)
         if date.tzinfo is None:
             date = date.replace(tzinfo=timezone.utc)
@@ -60,8 +66,8 @@ def main():
         raise ValueError("Expected one complete BLOG-POST-LIST marker pair")
     before, remainder = readme.split(START, 1)
     _, after = remainder.split(END, 1)
-    lines = [f"- [{title}]({url}) " for _, title, url in posts]
-    content = "\n" + "\n\n".join(lines) + "\n"
+    lines = [f"- [{title}]({url})" for _, title, url in posts]
+    content = "\n" + "\n".join(lines) + "\n"
     updated = before + START + content + END + after
     if updated != readme:
         README.write_text(updated, encoding="utf-8")
